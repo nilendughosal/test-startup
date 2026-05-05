@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  backend:
+    image: company-backend:latest
+    restart: always
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgresql://prod:${PROD_DB_PASS}@${PROD_DB_HOST}:5432/company
+      STRIPE_KEY: ${STRIPE_PROD_KEY}
+      STRIPE_SECRET: ${STRIPE_PROD_SECRET}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    labels:
+      - "com.example.environment=production"

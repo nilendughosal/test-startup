@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+    ports:
+      - "80:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: https://api-staging.example.com
+      NODE_ENV: staging
+    labels:
+      - "com.example.environment=staging"
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: staging
+      PORT: 3001
+      DATABASE_URL: postgresql://staging:${STAGING_DB_PASS}@postgres-staging:5432/company
+    labels:
+      - "com.example.environment=staging"
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: staging
+      POSTGRES_PASSWORD: ${STAGING_DB_PASS}
+      POSTGRES_DB: company
+    volumes:
+      - postgres_staging_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_staging_data:
