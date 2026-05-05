@@ -1,0 +1,21 @@
+# Default owners for everything in the repository
+*       @engineering-team
+
+# Frontend code
+/src/frontend/     @frontend-leads
+/packages/shared/   @tech-leads
+
+# Backend code
+/src/backend/      @backend-leads
+
+# Configuration and DevOps
+/docker-compose.yml @devops-team
+/.github/workflows/ @devops-team
+/infra/            @devops-team
+
+# Documentation
+/docs/             @tech-leads
+
+# TypeScript and build configuration
+/tsconfig.json     @tech-leads
+/*.config.*        @tech-leads
