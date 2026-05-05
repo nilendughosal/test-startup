@@ -1,0 +1,16 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+RUN npm install -g nodemon
+
+COPY package*.json ./
+COPY apps/backend/package*.json ./apps/backend/
+COPY packages/shared/package*.json ./packages/shared/
+COPY turbo.json tsconfig.base.json ./
+
+RUN npm install
+
+EXPOSE 3001
+
+CMD ["npm", "run", "dev", "--workspace=backend"]
