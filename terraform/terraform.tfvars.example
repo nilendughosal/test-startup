@@ -1,0 +1,54 @@
+# AWS Configuration
+aws_region = "us-east-1"
+
+# Environment
+environment = "prod"
+project_name = "paperclip"
+
+# VPC Configuration
+vpc_cidr              = "10.0.0.0/16"
+public_subnet_cidr    = "10.0.1.0/24"
+private_subnet_cidrs  = ["10.0.2.0/24", "10.0.3.0/24"]
+db_subnet_cidrs       = ["10.0.10.0/24", "10.0.11.0/24"]
+
+# ECS Configuration
+app_name              = "backend-api"
+app_port              = 3000
+container_cpu         = 256
+container_memory      = 512
+desired_count         = 1
+ecs_min_capacity      = 1
+ecs_max_capacity      = 4
+
+# TODO: Update with actual image after pushing to ECR
+# Format: 123456789012.dkr.ecr.us-east-1.amazonaws.com/paperclip/backend:latest
+container_image       = "nginx:latest"
+
+# Application Environment Variables
+app_environment_variables = {
+  NODE_ENV     = "production"
+  LOG_LEVEL    = "info"
+  ENVIRONMENT  = "prod"
+}
+
+# RDS Configuration
+db_engine_version     = "15.3"
+db_instance_class     = "db.t3.micro"
+db_allocated_storage  = 20
+db_name               = "application"
+db_username           = "postgres"
+db_backup_retention   = 7
+db_multi_az           = false  # Set to true for production
+
+# Logging
+log_retention_days    = 7
+
+# Security
+enable_https_only     = true
+
+# Tags
+tags = {
+  Team        = "Platform"
+  CostCenter  = "Engineering"
+  Owner       = "CTO"
+}
