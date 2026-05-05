@@ -8,14 +8,24 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "lint": "turbo run lint",
-    "format": "turbo run format",
-    "format:check": "turbo run format:check"
+    "lint:fix": "turbo run lint -- --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky install"
   },
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "devDependencies": {
-    "turbo": "^1.13.3"
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "eslint-config-turbo": "^1.13.3",
+    "prettier": "^3.0.0",
+    "turbo": "^1.13.3",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.0.0",
+    "typescript": "^5.0.0"
   }
 }
